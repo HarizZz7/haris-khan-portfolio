@@ -628,6 +628,84 @@ html{touch-action:manipulation}
 }
 @keyframes eqb{0%,100%{transform:scaleY(.5)}50%{transform:scaleY(2.2)}}
 @supports(height:100dvh){@media(max-width:860px){#panel{max-height:calc(62dvh - var(--tb) - 12px)}}}
+/* V33 content blocks */
+.card:has(>.pbars){display:block!important;text-align:left;justify-items:stretch}
+.pbars{width:100%}
+.pq{margin:20px 0;padding:2px 0 2px 18px;border-left:2px solid var(--pc,#7A90F0);font:italic 400 clamp(19px,2.2vw,24px)/1.3 var(--s);color:var(--ink)}
+.pq small{display:block;margin-top:8px;font:400 13px var(--f);font-style:normal;color:var(--mut)}
+:root[data-mode="light"] .pq,:root[data-mode="light"] .pbars{--pc:#2335AE}
+.pbars{display:grid;gap:12px;margin:14px 0 4px}
+.pbars .r{display:grid;grid-template-columns:96px 1fr 44px;align-items:center;gap:12px;font:400 14px var(--f);color:var(--mut)}
+.pbars .t{height:12px;border-radius:99px;background:rgba(128,128,128,.2);overflow:hidden}
+.pbars .t i{display:block;height:100%;border-radius:99px;background:var(--pc,#7A90F0)}
+.pbars b{font:500 14px var(--f);color:var(--ink);text-align:right}
+.chart2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.chart2 .card{padding:18px}.chart2 h4,.cs-b .card>h4{margin:0 0 12px;font:500 14px var(--f);color:var(--ink)}
+.sw8{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.sw8>div{border-radius:14px;overflow:hidden;background:var(--card)}
+.sw8 i{display:block;height:64px;box-shadow:inset 0 0 0 1px rgba(128,128,128,.28)}
+.sw8 span{display:block;padding:8px 10px;font:400 12px var(--f);color:var(--mut)}
+@media(max-width:760px){
+ .chart2{grid-template-columns:1fr}
+ .sw8{grid-template-columns:repeat(2,1fr)}
+ .pbars .r{grid-template-columns:84px 1fr 40px}
+ .card.img.wide{overflow-x:auto;-webkit-overflow-scrolling:touch}
+ .card.img.wide img{min-width:860px;max-width:none;width:860px}
+ .card.img.wide figcaption::after{content:" Scroll sideways to see all of it.";color:var(--ink)}
+}
+/* V34 paper page */
+.pgstrip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;margin:16px 0 6px;-webkit-overflow-scrolling:touch}
+.pgstrip a{flex:0 0 min(300px,74vw);scroll-snap-align:start;display:block;border-radius:14px;overflow:hidden;background:var(--card);text-decoration:none;color:var(--mut);box-shadow:inset 0 0 0 1px rgba(128,128,128,.25)}
+.pgstrip img{display:block;width:100%;height:auto;background:#fff}
+.pgstrip span{display:block;padding:10px 12px;font:400 12.5px/1.35 var(--f)}
+.pgnav{display:flex;gap:8px;margin:0 0 8px}
+.pgnav button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(128,128,128,.35);background:transparent;color:var(--ink);font:400 16px var(--f);cursor:pointer}
+.pgnav button:hover{border-color:var(--ink)}
+.card.tbl{display:block!important;text-align:left;padding:18px;margin-top:18px}
+.card.tbl h4{margin:0 0 12px;font:500 14px var(--f);color:var(--ink)}
+.tw{overflow-x:auto}
+.mt{width:100%;border-collapse:collapse;font:400 14px/1.4 var(--f);color:var(--mut)}
+.mt th{text-align:left;font-weight:500;color:var(--ink);padding:8px 12px 8px 0;border-bottom:1px solid rgba(128,128,128,.3)}
+.mt td{padding:10px 12px 10px 0;vertical-align:top;border-bottom:1px solid rgba(128,128,128,.15)}
+.mt td:first-child{color:var(--ink);width:34px}
+@media(max-width:760px){.mt{font-size:13px;min-width:460px}}
+/* V35 viewer */
+.pgnav button{display:grid;place-items:center;padding:0;line-height:0}
+.pgnav svg,.lb-n svg,.lb-x svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
+.pgstrip a{cursor:zoom-in}
+#lb{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;background:rgba(7,7,9,.95);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#e8e6e0;font:400 14px var(--f)}
+.lb-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:max(14px,env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) 12px max(20px,env(safe-area-inset-left,0px))}
+.lb-t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#aaa8a2}
+.lb-act{display:flex;align-items:center;gap:10px;flex:none}
+.lb-cta{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:99px;background:#EFE8DA;color:#15140f;text-decoration:none;font:500 14px var(--f);white-space:nowrap}
+.lb-cta svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.lb-x,.lb-n{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;display:grid;place-items:center;padding:0;line-height:0;cursor:pointer}
+.lb-x:hover,.lb-n:hover:not(:disabled){border-color:#fff}
+.lb-n:disabled{opacity:.3;cursor:default}
+.lb-sc{flex:1;min-height:0;overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:4px 20px 12px;-webkit-overflow-scrolling:touch}
+.lb-sc img{display:block;flex:none;background:#fff;border-radius:6px;height:100%;width:auto;max-width:100%;object-fit:contain;cursor:zoom-in;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+#lb.z .lb-sc img{height:auto;width:min(1180px,100%);cursor:zoom-out}
+.lb-bot{display:flex;align-items:center;justify-content:center;gap:16px;padding:10px 20px calc(14px + env(safe-area-inset-bottom,0px));color:#aaa8a2}
+.lb-bot span{min-width:0;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:760px){
+ .lb-t{display:none}.lb-top{justify-content:flex-end}
+ .lb-sc{padding:4px 12px 8px}
+ .lb-sc img{height:auto;width:100%}
+ #lb.z .lb-sc img{width:190%;max-width:none}
+}
+.lb-x:focus:not(:focus-visible),.lb-n:focus:not(:focus-visible){outline:none}
+/* V36 whole-paper reader */
+.lb-cta{border:0;cursor:pointer}
+.lb-pdf{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:99px;border:1px solid rgba(255,255,255,.3);color:#fff;text-decoration:none;font:500 14px var(--f);white-space:nowrap}
+.lb-pdf svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.lb-pdf:hover{border-color:#fff}
+.lb-all{display:none}
+#lb.all .lb-sc>img{display:none}
+#lb.all .lb-all{display:flex;flex-direction:column;align-items:center;gap:16px;width:100%}
+#lb.all .lb-all img{display:block;width:min(980px,100%);height:auto;background:#fff;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+#lb.all .lb-n{display:none}
+#lb.all .lb-sc{display:block;text-align:center}
+@media(max-width:760px){.lb-cta{padding:0 13px;font-size:13px}.lb-pdf{padding:0 12px;font-size:13px}.lb-act{gap:8px}}
 </style>
 
 <canvas id="cv" aria-hidden="true"></canvas><div id="scue" aria-hidden="true"><svg viewBox="0 0 12 12" width="20" height="20"><path d="M6 1.5v9M2.3 6.8 6 10.5l3.7-3.7"/></svg></div>
@@ -734,6 +812,7 @@ const SH={
  mail:()=>{const s=[[-1.1,-.75,1.1,-.75],[1.1,-.75,1.1,.75],[1.1,.75,-1.1,.75],[-1.1,.75,-1.1,-.75],[-1.1,-.75,0,.08],[0,.08,1.1,-.75],[-1.1,.75,-.3,-.02],[1.1,.75,.3,-.02],[-1.7,-.35,-1.35,-.35],[-1.95,-.05,-1.35,-.05],[-1.55,.25,-1.35,.25]].concat(circ(0,.1,.16,14));return segPts(s,N)},
  net:()=>{let s=[];const n=[];for(let k=0;k<7;k++){const a=k/7*6.2832-1.2,r=1.15+(k%2)*.15;n.push([Math.cos(a)*r,Math.sin(a)*r*.9])}n.forEach((q,k)=>{s.push([0,0,q[0],q[1]]);const w=n[(k+1)%7];s.push([q[0],q[1],w[0],w[1]]);s=s.concat(circ(q[0],q[1],.15,14))});s=s.concat(circ(0,0,.3,20),circ(0,0,.12,10));return segPts(s,N)},
  doc:()=>{let s=poly([[-.8,-1.1],[.35,-1.1],[.8,-.65],[.8,1.1],[-.8,1.1]],true);s.push([.35,-1.1,.35,-.65],[.35,-.65,.8,-.65]);s=s.concat(circ(-.4,-.5,.17,14));s.push([-.12,-.56,.4,-.56],[-.12,-.42,.2,-.42]);[-.05,.15,.35,.55,.75].forEach((y,k)=>s.push([-.55,y,k%2?.35:.55,y]));return segPts(s,N)},
+ duo:()=>{let s=circ(-.62,0,1,56).concat(circ(.62,0,1,56),circ(0,0,.1,12));s.push([-.24,.42,.24,.42],[-.3,.62,.3,.62],[-.24,-.42,.24,-.42],[-.3,-.62,.3,-.62]);return segPts(s,N).map(p=>[p[0]*.9,p[1]*.9])},
  rings:()=>segPts(circ(0,0,1.3,64).concat(circ(0,0,.82,48),circ(0,0,.38,28)),N),
  tree:()=>{const n=[[0,-1.2],[-1.1,-.3],[0,-.3],[1.1,-.3],[-1.5,.6],[-.7,.6],[-.2,.6],[.5,.6],[1.1,.6],[1.7,.6]];const e=[[0,1],[0,2],[0,3],[1,4],[1,5],[2,6],[2,7],[3,8],[3,9]];let s=e.map(([a,b])=>[n[a][0],n[a][1],n[b][0],n[b][1]]);n.forEach((q,i)=>{s=s.concat(circ(q[0],q[1],i===0?.16:.1,i===0?22:14))});return segPts(s,N).map(p=>[p[0]*.9,p[1]*.95+.1])},
  funnel:()=>{const s=[[-1.5,-1,-.18,.55],[1.5,-1,.18,.55],[-.18,.55,-.18,1.1],[.18,.55,.18,1.1],[-1.2,-1,1.2,-1]].concat(circ(0,1.3,.14,16));return segPts(s,N).map(p=>[p[0]*.8,p[1]*.8])},
@@ -745,6 +824,7 @@ const SH={
 const PROJ=[
  {id:'design-commons',t:'Design Commons',tag:'Systems, 3D, dashboard',shape:'commons',tint:[142,155,255]},
  {id:'getsetfit',t:'GetSetFit',tag:'Freelance, UX/UI revamp, live app',shape:'fit',tint:[240,103,79]},
+ {id:'human-ai',t:'Human–AI Collaboration',tag:'Research paper, mixed methods, AI in design',shape:'duo',tint:[122,200,255]},
  {id:'adaptive-assistance',t:'Adaptive Assistance',tag:'Research, navigation, quick commerce',shape:'route',tint:[255,138,76]},
  {id:'lingrid',t:'LinGrid',tag:'Cognitive ergonomics, hardware',shape:'device',tint:[90,120,255]}
 ];
@@ -768,7 +848,7 @@ const PS=[['I begin with people.','Understanding behavior, context, and intent t
  ['I refine to clarity.','Reducing cognitive load and removing friction.',['Cognitive load','Friction','Polish']],
  ['I deliver purposeful systems.','Experiences that are efficient, intuitive, and meaningful.',['Efficient','Intuitive','Meaningful']]];
 const PSH=[SH.listen,SH.map,SH.tree,SH.shape,SH.funnel,SH.build],PTI=[[142,155,255],[255,138,76],[242,177,58],[53,200,148],[240,103,79],[142,155,255]];
-const PD={'design-commons':['Studio project','A connected environment for design students, faculty and industry.'],'getsetfit':['Freelance','A UX/UI revamp of a fitness app, live on iOS and Android.'],'adaptive-assistance':['Studio project','Navigation that learns the routes delivery riders already trust.'],'lingrid':['Concept project','A pocket translation device with tactile controls and no smartphone.']};
+const PD={'human-ai':['Research paper','How designers trust, control and share authorship with generative AI.'],'design-commons':['Studio project','A connected environment for design students, faculty and industry.'],'getsetfit':['Freelance','A UX/UI revamp of a fitness app, live on iOS and Android.'],'adaptive-assistance':['Studio project','Navigation that learns the routes delivery riders already trust.'],'lingrid':['Concept project','A pocket translation device with tactile controls and no smartphone.']};
 const BD={lwp:['layout',[89,230,214],'UI/UX design internship on website redesign and experiential design.'],under25:['wave',[255,170,70],'Student crew and graphic design at a summit of 20,000+ students.'],ellipsis:['gallery',[190,120,255],'Student convener of RV University’s annual design exhibition.'],echoes:['butterfly',[110,224,90],'Volunteered on Bheemstyx’s Southern Birdwing installation.'],kala:['arch',[255,214,90],'One of three university groups selected to build an installation at Mumbai’s Kala Ghoda Arts Festival.'],teesside:['orbit',[120,200,255],'A month in the UK on the theme of connection.']};
 const SC=[
  {g:0,b:SH.H,tint:[238,235,228],home:1},
@@ -868,7 +948,7 @@ function show(i,burst=true){root.classList.toggle('pure',i<=1);zoomP=0;zoomS=0;$
  assign(burst&&!small());setCap();setPanel()}
 const go=i=>{if(i<0||i>=SC.length||i===cur)return;show(i)};
 
-document.addEventListener('click',async e=>{const a=e.target.closest('a[href$="Haris-Khan-Resume.pdf"]');if(!a)return;e.preventDefault();let ok=false;try{const d=await claude.use('downloads');if(d){const r=await fetch('Haris-Khan-Resume.pdf');const b=await r.blob();await d.save({filename:'Haris-Khan-Resume.pdf',data:b});ok=true}}catch(err){if(err&&err.code==='declined')ok=true}if(!ok)window.open('Haris-Khan-Resume.pdf','_blank')});
+document.addEventListener('click',async e=>{const a=e.target.closest('a[href$="Haris-Khan-Resume.pdf"],a.lb-pdf');if(!a)return;e.preventDefault();const fn=a.getAttribute('href').split('#')[0];let ok=false;try{const d=await claude.use('downloads');if(d){const r=await fetch(fn);const b=await r.blob();await d.save({filename:fn,data:b});ok=true}}catch(err){if(err&&err.code==='declined')ok=true}if(!ok)window.open(fn,'_blank')});
 addEventListener('keydown',e=>{if(!$('#ov').hidden){if(e.key==='Escape')$('#ov').hidden=true;return}
  if(e.key==='Escape'){if(!$('#case').hidden)closePg($('#case'));else if(!$('#who').hidden)closePg($('#who'));return}
  if(overlayOpen())return;
@@ -891,13 +971,17 @@ $('#who').addEventListener('click',e=>{if(e.target.closest('[data-close]'))close
 
 /* ---------- case studies ---------- */
 const sec=(id,label,head,dim,body)=>`<section class="cs rv" id="c-${id}" data-l="${label}"><div class="cs-h"><div class="lab">${label}</div><h2>${head} <span>${dim||''}</span></h2></div><div class="cs-b">${body||''}</div></section>`;
-const AR={"tees-talk":1.333,"tees-window":0.75,"lwp-team":0.75,"lwp-desk":0.562,"u25-wall":1.333,"u25-crew":0.667,"gsf-flows":1.229,"gsf-system":1.229,"podium": 0.75, "cert-u25": 0.707, "cert-tees": 1.415, "bf-sign": 0.75, "cyan2": 0.75, "kala": 0.75, "kala-team": 1.333, "cert-bheem": 1.452, "hb-insight": 0.774, "hb-top": 0.889, "cyan1": 0.75, "bf-large": 0.75, "london": 0.75, "group": 1.333, "cert-lw": 0.708, "bf-head": 0.75, "poster": 0.75};
+const AR={"u25-refs":1.617,"u25-ig":2.025,"u25-cloudie":1.988,"u25-cloudies":1.854,"u25-poster":0.699,"u25-bands":1.088,"u25-reels":2.002,"kala-build":0.75,"kala-panels":0.75,"hai-framework":1.564,"tees-talk":1.333,"tees-window":0.75,"lwp-team":0.75,"lwp-desk":0.562,"u25-wall":1.333,"u25-crew":0.667,"gsf-flows":1.229,"gsf-system":1.229,"podium": 0.75, "cert-u25": 0.707, "cert-tees": 1.415, "bf-sign": 0.75, "cyan2": 0.75, "kala": 0.75, "kala-team": 1.333, "cert-bheem": 1.452, "hb-insight": 0.774, "hb-top": 0.889, "cyan1": 0.75, "bf-large": 0.75, "london": 0.75, "group": 1.333, "cert-lw": 0.708, "bf-head": 0.75, "poster": 0.75};
 const OP={kala:'50% 74%'};
 const img=(src,cap,cls)=>`<figure class="card img ${(AR[src]||1.7)<1?'pt':''} ${cls||''}" style="flex:${AR[src]||1.7} 1 0;--op:${OP[src]||'50% 6%'}"><img src="img/${src}.jpg" alt="${cap}" loading="lazy"><figcaption>${cap}</figcaption></figure>`;
 const facts=a=>`<div class="fg">${a.map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('')}</div>`;
 const tline=a=>`<ol class="tl2">${a.map(([h,p],i)=>`<li><i>${String(i+1).padStart(2,'0')}</i><div><h3>${h}</h3><p>${p}</p></div></li>`).join('')}</ol>`;
 const tags=a=>`<div class="chipset" style="margin:6px 0 22px;justify-content:flex-start">${a.map(x=>`<span>${x}</span>`).join('')}</div>`;
 const pair=(a,b)=>`<div class="pair">${a}${b}</div>`;
+const bars=(rows,max)=>`<div class="pbars">${rows.map(([l,v,t])=>`<div class="r"><span>${l}</span><div class="t"><i style="width:${(v/max*100).toFixed(1)}%"></i></div><b>${t}</b></div>`).join('')}</div>`;
+const quote=(t,w)=>`<blockquote class="pq">“${t}”<small>${w}</small></blockquote>`;
+const pgstrip=a=>`<div class="pgstrip" id="pgs">${a.map((c,k)=>{const n=String(k+1).padStart(2,'0');return `<a href="Human-AI-Collaboration-in-Design-Workflows.pdf#page=${k+1}" target="_blank" rel="noopener"><img src="img/hai-p${n}.jpg" alt="Paper, page ${k+1}: ${c}" loading="lazy"><span>Page ${k+1} · ${c}</span></a>`}).join('')}</div><div class="pgnav"><button type="button" data-pgs="-1" aria-label="Previous pages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-pgs="1" aria-label="Next pages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>`;
+const swatches=a=>`<div class="sw8">${a.map(h=>`<div><i style="background:${h}"></i><span>${h}</span></div>`).join('')}</div>`;
 const T=(n,w,h)=>`font-family:Familjen Grotesk,sans-serif`;
 const V={
  routes:`<svg class="rt" viewBox="0 0 640 280" role="img" aria-label="Several routes between a dark store and a drop point, with one remembered route highlighted"><g fill="none" stroke="var(--mut)" stroke-width="2" stroke-dasharray="4 7" opacity=".7"><path d="M60 140 C160 40 260 40 340 80 S520 60 580 140"/><path d="M60 140 C150 230 270 230 350 190 S510 220 580 140"/><path d="M60 140 C170 120 240 170 330 140 S500 110 580 140"/></g><path d="M60 140 C150 60 250 110 330 120 S500 190 580 140" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" from="1" to="0" dur="2.6s" repeatCount="indefinite"/></path><circle cx="60" cy="140" r="12" fill="var(--ink)"/><circle cx="580" cy="140" r="12" fill="none" stroke="var(--ink)" stroke-width="3"/><circle cx="580" cy="140" r="4" fill="var(--ink)"/><text x="60" y="176" fill="var(--mut)" font-size="15" font-family="Familjen Grotesk,sans-serif" text-anchor="middle">Dark store</text><text x="580" y="176" fill="var(--mut)" font-size="15" font-family="Familjen Grotesk,sans-serif" text-anchor="middle">Drop point</text><text x="330" y="262" fill="var(--mut)" font-size="15" font-family="Familjen Grotesk,sans-serif" text-anchor="middle">Routes riders took, and the one the system remembers</text></svg>`,
@@ -947,9 +1031,32 @@ const CS={
  +sec('moments','Along the way','A few frames from the internship.','',pair(img('lwp-desk','At my desk during the internship.'),img('lwp-team','A team session outdoors.')))
  +sec('cert','Certificate','Internship completion certificate.','Issued by Laughing Water Productions LLP.',img('cert-lw','Internship completion certificate, Laughing Water Productions LLP.','cert'))
 },
+'human-ai':{t:'Human–AI Collaboration',line:'Human–AI Collaboration in Design Workflows: a mixed-methods study of how designers trust, control and share authorship with generative AI.',role:'First author',ctx:'Research paper with Rithika R and Lipsa Routray (corresponding author), School of Design & Innovation, RV University. To be presented at IISc Bangalore.',time:'To be presented 6 January 2027',focus:'Human–AI collaboration, trust, authorship, design education',
+ ctas:[['Read the full paper','Human-AI-Collaboration-in-Design-Workflows.pdf',1]],
+ body:()=>img('hai-framework','The framework the study arrives at, in one picture. Conceptualised by the authors; the visual was generated with an AI image tool.','wide')
+ +tags(['Human–AI collaboration','Generative AI in design','Trust in AI','Co-creative systems','Design education'])
+ +sec('overview','Overview','How do designers work with AI, and who decides?','Generative AI now sits inside design practice and design education, helping with ideation, exploration and refinement. Less is known about how designers experience that collaboration: when they rely on AI, when they step in, and what happens to trust, control and authorship. This study asks them, with a survey first and interviews after.',facts([['32','survey participants'],['16','interviews: 10 designers, 6 educators'],['4','research questions'],['IISc','to be presented in Bangalore, 6 January 2027']]))
+ +sec('glance','At a glance','The study in four numbers.','',facts([['84%','use AI for ideation, against 41% for execution'],['4.2 / 2.8','functional trust against aesthetic trust, out of 5'],['46%','use generative AI every day'],['16','interviews with designers and educators']]))
+ +sec('background','Background','Where the study sits.','Three strands of research, rarely studied together. This paper connects AI use across workflow stages with trust, human control, authorship and evaluation.',tline([['AI in design and co-creation','AI has moved from automating tasks to working as a creative partner. Earlier work treated machine learning as a design material (Dove et al.; Lubart), reviews map how designers and AI collaborate (Shi et al.), and COFI frames co-creativity around a shared product (Rezwana and Maher). AI images during ideation can increase design fixation (Wadinambiarachchi et al.), and how people prompt shapes the outcome (Han et al.).'],['Trust and control','Trust research stresses reliability and appropriate reliance (Lee and See; Hoff and Bashir). In design there is a second layer, aesthetic and emotional judgement (Wang and Chen). Human-centred AI argues for meaningful human control (Xu et al.).'],['Authorship and education','When AI helps make the work, the link between the final artefact and a person’s contribution gets weaker. That raises questions for assessment, curriculum and critique (Arslan et al.; Gao et al.; Ndiaye et al.).']]))
+ +sec('questions','Questions','Four research questions.','',tline([['Integration','How do designers integrate generative AI into their workflows?'],['Trust','How is trust formed and negotiated in human–AI collaboration?'],['Authorship','How does AI reshape perceptions of authorship and responsibility?'],['Education','What implications arise for design education and evaluation frameworks?']]))
+ +sec('method','Method','Survey first, interviews second.','An explanatory sequential mixed-methods design (quantitative, then qualitative): the survey surfaced patterns, and the interviews explained them.',tline([['Participants','Recruited through social media, personal and departmental networks. Everyone had used generative AI in design work, across Product Design, Communication Design and User Experience Design.'],['Phase 1: survey','A structured online survey covering how often people use AI, which tasks and workflow stages, functional and aesthetic trust, control and decision-making, and concerns about responsibility and evaluation.'],['Phase 2: interviews','Sixteen of the 32 respondents took part in semi-structured interviews of 25 to 45 minutes, audio-recorded with consent. Educators also discussed critique, assessment and how to evaluate AI-assisted work.'],['Analysis','Descriptive statistics for the survey. Thematic analysis for the interviews, coded around AI use, trust, control, decision-making and authorship. Repeated prompting and iteration, for example, were coded as practices of human control.'],['Ethics','Informed consent from everyone. Identifying details removed in transcription. Participation was voluntary and could be withdrawn at any time.']])+'<div class="card tbl"><h4>How the questions map to the data</h4><div class="tw"><table class="mt"><thead><tr><th>RQ</th><th>Survey focus</th><th>Interview focus</th></tr></thead><tbody><tr><td>1</td><td>AI use, tasks and workflow stages</td><td>GenAI use across design activities and workflow stages</td></tr><tr><td>2</td><td>Functional and aesthetic trust, reliance and perceptions</td><td>Trust in AI outputs, prompting, iteration and output selection</td></tr><tr><td>3</td><td>Human control, decision-making and responsibility</td><td>Control, authorship, contribution and responsibility</td></tr><tr><td>4</td><td>Evaluation and educational concerns</td><td>Critique, assessment and evaluation of AI-assisted design</td></tr></tbody></table></div></div>')
+ +sec('people','Participants','Who took part.','Survey respondents (n = 32), by role and by years of experience.','<div class="chart2"><div class="card"><h4>By role</h4>'+bars([['Professionals',15,'15'],['Students',11,'11'],['Educators',6,'6']],16)+'</div><div class="card"><h4>By experience</h4>'+bars([['0–2 years',10,'10'],['3–5 years',12,'12'],['6–10 years',6,'6'],['10+ years',4,'4']],16)+'</div></div>')
+ +sec('partner','Finding 1','AI is a collaborative partner.','AI was used far more for ideation than for execution. People described it as a way to widen the solution space, not to make the final call. 46% used it daily and 38% weekly.','<div class="chart2"><div class="card"><h4>AI use by design stage</h4>'+bars([['Ideation',84,'84%'],['Execution',41,'41%']],100)+'</div><div class="card"><h4>How often people use it</h4>'+bars([['Daily',46,'46%'],['Weekly',38,'38%'],['Occasionally',16,'16%']],100)+'</div></div>'+quote('I use AI mostly to explore directions, not finalize designs.','A participant')+quote('Brainstorming with someone who never gets tired.','A participant'))
+ +sec('trust','Finding 2','Trust has two sides.','Functional trust was high; aesthetic trust was not. Designers rely on AI for structure and keep their own judgement for taste. Lower aesthetic trust did not mean giving AI up. It meant more interpreting, comparing, prompting and refining.','<div class="card"><h4>Trust in AI output, score out of 5</h4>'+bars([['Functional',4.2,'4.2'],['Aesthetic',2.8,'2.8']],5)+'</div>'+quote('I trust it for structure, not for taste.','A participant')+quote('There’s always a gap between what I imagine and what AI produces.','A participant'))
+ +sec('control','Finding 3','Control is something designers do.','People did not hand control over. They kept it through practices, again and again.',tline([['Prompt refinement','The main way people steer the system.'],['Iteration','Generate again, then compare the results.'],['Curation','Pick from many options instead of accepting one.']])+quote('Prompting is basically how I control the system.','A participant'))
+ +sec('authorship','Finding 4','Who made this?','Authorship became blurry. Students said they were unsure how to describe their own contribution in critique without overstating or understating it, and educators had no clear way to assess AI-assisted work.',quote('I don’t know how much of this is mine anymore.','A participant')+quote('We don’t yet have a clear rubric for AI-assisted work.','A design educator'))
+ +sec('framework','Framework','Collaboration as a negotiated process.','The findings are synthesised into an interpretive framework (the figure at the top). Human–AI collaboration is neither full automation nor simple replacement, but a loop that trust and human control keep adjusting.',tline([['Explore','AI generates a wide range of possibilities and expands the solution space.'],['Interact','The designer guides it with prompts, constraints and feedback.'],['Evaluate','Outputs are judged against functional and aesthetic criteria.'],['Select and refine','The designer chooses, edits and combines to match intent and context.'],['Integrate','Chosen solutions go into the final design.']]))
+ +sec('meaning','Implications','What it means for practice and teaching.','Because control is practised, not switched on, evaluation needs to see the process: how outputs were prompted, assessed, selected and refined, and not only the final artefact.',tline([['Transparency','Make AI involvement visible.'],['Controllability','Keep people able to steer the system.'],['Process-aware critique','Assess how the work was made, not only what it looks like.']]))
+ +sec('limits','Limits and next steps','Honest about the sample.','The sample is small and context-specific, subgroups were too small to compare by discipline, and the study is a snapshot of a fast-moving field. The framework is a basis for further empirical work, not a general model of design practice. Next: larger and more balanced samples, longitudinal studies, and experiments on how different kinds of AI assistance change design outcomes.')
+ +sec('paper','The paper','Read all ten pages.','Swipe through the paper here, or open the full PDF. Tap any page to open it at that page.',pgstrip(['Title and abstract','Introduction','Related work','Related work, methodology','Participants and data','Questions to data, Fig. 1, findings','Findings','Framework, Fig. 2, discussion','Discussion, conclusion','References']))
+},
 'under25':{t:'Under 25 Summit',line:'Student crew and graphic design at a youth festival of over 20,000 students in Bangalore.',role:'Graphic design intern and student crew member',ctx:'Under 25, Bangalore.',time:'Summit on 9–10 March 2024',focus:'Social creatives, branded communication, event production',
  body:()=>sec('moments','On the ground','The summit, and the crew behind it.','',pair(img('u25-wall','The Building Youth Culture wall at the summit, filled in by the crowd.'),img('u25-crew','The crew, backstage.')))
  +sec('overview','Overview','A festival that connects students with the people they want to learn from.','Under 25 Summit pairs students with CEOs, creators and entrepreneurs across art, culture, workshops and installations.',facts([['20,000+','students attended'],['3','stages'],['100+','thought leaders']]))
+ +sec('poster','Poster design','Head in the Clouds.','The poster brief for the summit’s Pune edition: one poster, and a set of characters, social posts and collaterals that carry it. The event is a two-day phygital festival at the intersection of community, culture and art.',facts([['Theme','Head in the Clouds'],['Date','12 December'],['Venue','Symbiosis Institute, Pune'],['Format','Two-day phygital festival']])+quote('The world’s leading youth festival that brings together students, creators, performers and thought leaders, to celebrate the infinite potential of youngsters.','How the summit describes itself')+img('u25-refs','Visual references: the existing poster set.')+img('u25-ig','Instagram posts: a speaker spotlight and an event-details post.'))
+ +sec('chars','Characters','Head, plus cloud, equals Cloudie.','The theme became the character. I combined a head with a cloud, then built a whole family of Cloudies to use across the poster and every collateral.',img('u25-cloudie','Ideation for the elements: head, cloud, Cloudie.')+img('u25-cloudies','The Cloudies: the character set built for the theme.'))
+ +sec('system','Visual system','Type and colour.','Under 25 design uses a clean, crisp type. The standard face is Oskari in three weights, with a bold, saturated palette that keeps the characters loud and the layout readable.',facts([['Regular','97%, the first choice almost every time'],['Medium','2%, for emphasis or title cases'],['Bold','1%, for IPs or logos only']])+swatches(['#FFFFFF','#000000','#069754','#E64325','#56A5BB','#F5DF04','#FF7ACD','#F7ECDC']))
+ +sec('final','Final poster','One poster, one system.','The final poster, and the collateral it grew into: wristbands for every kind of access, and cover designs for the speaker reels.',pair(img('u25-poster','The final poster: World’s Leading Youth Festival, Symbiosis Institute, Pune, 12 December.'),img('u25-bands','Collaterals: wristbands for Services, Artist, Crew, Partner, Attendee, AAA and Media.'))+img('u25-reels','Instagram reel covers for the speaker announcements.'))
  +sec('process','What I did','Design on a deadline, and backstage.','',tline([['Social creatives','Created and curated social media creatives for the official Under 25 digital channels.'],['Consistency','Kept visual consistency across promotional content, digital assets and live event updates.'],['Campaigns','Worked with content and marketing teams to turn campaign requirements into visual communication.'],['Speed','Supported rapid design execution and content delivery within tight event timelines.'],['On the ground','Coordinated backstage operations, speaker sessions and on-ground activities as part of the main crew.']]))
   +sec('cert','Certificate','Internship completion certificate.','Signed by the co-founders of Under 25.',img('cert-u25','Internship completion certificate, Under 25 Summit 2024.','cert'))
 },
@@ -966,6 +1073,7 @@ const CS={
 'kala':{t:'Kala Ghoda Arts Festival',line:'One of three university groups selected to build an installation at Mumbai’s annual arts festival.',role:'Student participant, installation team',ctx:'Kala Ghoda Arts Festival, Mumbai. Selected through RV University.',time:'2.5 weeks',focus:'Installation, making, public space, working with professionals',
  body:()=>img('kala','The installation, in the garden at Kala Ghoda.')
  +sec('overview','Overview','An art festival, in the open.','Kala Ghoda is an arts festival held once a year in Mumbai, with installations, performances and workshops across the neighbourhood. Three groups from our university were selected to take part, and ours was one of them.',facts([['1 / year','the festival runs annually in Mumbai'],['3','university groups selected, ours among them'],['2.5 weeks','of building and showing the installation']])+img('kala-team','The team, on site at Kala Ghoda.'))
+ +sec('making','Making it','From bare frames to a finished piece.','The frames were assembled and tested first, then fitted with their hanging pieces and coloured acrylic panels on site.',pair(img('kala-build','A first assembly of the frames, with the team fitting the hanging piece.'),img('kala-panels','The installation in place at Kala Ghoda, with the acrylic panels hung.')))
  +sec('experience','The experience','Learning on site.','Two and a half weeks of working in public meant making decisions on site, with the installation and its audience right in front of us. It also meant talking with professionals from the industry, which was a different kind of feedback from the studio.',tline([['Selection','Our university sent three groups. Being picked meant representing the school at a public festival.'],['Making on site','The installation was built and shown in the festival garden, so the work was shaped by the space and the people passing through.'],['Meeting professionals','Artists, designers and organisers were around every day, which made it easy to ask questions and see how they work.']]))
 },
 'teesside':{t:'Teesside Global Summer School',line:'Four weeks in Middlesbrough on the theme of connection: nostalgia, cyanotype, a Whitby souvenir, and a concept called HomeBound.',role:'Summer school participant',ctx:'Global Summer School, School of Arts and Creative Industries, Teesside University, UK.',time:'4 – 31 July 2026',focus:'Observation, making, research, belonging',
@@ -1067,35 +1175,67 @@ if(document.fonts&&document.fonts.load)Promise.all([document.fonts.load('700 400
 
 /* ---------- V20 calm sound (generated, no files) ---------- */
 (function(){
- const btn=$('#snd'),lab=btn.querySelector('span');let ctx=null,master=null,timer=null,playing=false,want=true;
+ const btn=$('#snd'),lab=btn.querySelector('span');let ctx=null,master=null,timer=null,killT=null,chordFn=null,playing=false,want=true;
  try{want=localStorage.getItem('hk4-snd')!=='0'}catch(e){}
  const AC=window.AudioContext||window.webkitAudioContext;if(!AC){btn.hidden=true;return}
  const hz=n=>440*Math.pow(2,(n-69)/12);
  const CH=[[36,43,52,59,62],[33,40,48,55,59],[29,36,45,52,55],[31,38,47,52,57]];
  const PEN=[60,62,64,67,69];
  function voice(t,note,dur,type,gain,dest){const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=hz(note);o.detune.value=(Math.random()-.5)*10;
-  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(gain,t+dur*.35);g.gain.linearRampToValueAtTime(0,t+dur);o.connect(g);g.connect(dest);o.start(t);o.stop(t+dur+.1)}
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(gain*.35,t+dur*.2);g.gain.linearRampToValueAtTime(gain,t+dur*.5);g.gain.linearRampToValueAtTime(0,t+dur);o.connect(g);g.connect(dest);o.start(t);o.stop(t+dur+.1)}
  function build(){ctx=new AC();master=ctx.createGain();master.gain.value=0;
   const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=520;lp.Q.value=.2;
   const dl=ctx.createDelay(1.5);dl.delayTime.value=.62;const fb=ctx.createGain();fb.gain.value=.42;const dlp=ctx.createBiquadFilter();dlp.type='lowpass';dlp.frequency.value=700;
   const dry=ctx.createGain();dry.gain.value=.8;
   lp.connect(dry);dry.connect(master);lp.connect(dl);dl.connect(dlp);dlp.connect(fb);fb.connect(dl);dlp.connect(master);
-  master.connect(ctx.destination);
+  const cmp=ctx.createDynamicsCompressor();cmp.threshold.value=-20;cmp.knee.value=24;cmp.ratio.value=6;cmp.attack.value=.02;cmp.release.value=.4;master.connect(cmp);cmp.connect(ctx.destination);
   const lfo=ctx.createOscillator(),lg=ctx.createGain();lfo.frequency.value=.07;lg.gain.value=140;lfo.connect(lg);lg.connect(lp.frequency);lfo.start();
   let step=0;const bar=9;
   function chord(){const t=ctx.currentTime+.05,c=CH[step%CH.length];step++;
    c.forEach((n,i)=>voice(t+i*.25,n,bar+3,'sine',i<2?.12:.06,lp));
    const k=2+((Math.random()*2)|0);for(let j=0;j<k;j++){const n=PEN[(Math.random()*PEN.length)|0];voice(t+1.5+j*2.1+Math.random()*.8,n,6,'sine',.035,lp)}}
-  chord();timer=setInterval(chord,bar*1000)}
- function start(){try{if(!ctx)build();const r=ctx.resume();const ok=()=>{if(ctx.state!=='running')return;master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setValueAtTime(master.gain.value,ctx.currentTime);master.gain.linearRampToValueAtTime(.5,ctx.currentTime+1.6);playing=true;ui();gest.forEach(t=>removeEventListener(t,first,true))};if(r&&r.then)r.then(ok).catch(()=>{});else ok()}catch(e){}}
- function stop(){if(!ctx)return;master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setValueAtTime(master.gain.value,ctx.currentTime);master.gain.linearRampToValueAtTime(0,ctx.currentTime+.8);playing=false;ui()}
+  chordFn=chord;chord();timer=setInterval(chord,bar*1000)}
+ function ramp(v,tc){const t=ctx.currentTime;try{master.gain.cancelAndHoldAtTime?master.gain.cancelAndHoldAtTime(t):master.gain.cancelScheduledValues(t)}catch(e){master.gain.cancelScheduledValues(t)}master.gain.setTargetAtTime(v,t,tc)}
+ function start(){try{
+  if(killT){clearTimeout(killT);killT=null}
+  const fresh=!ctx;if(fresh)build();else if(!timer&&chordFn){chordFn();timer=setInterval(chordFn,9000)}
+  const c=ctx,r=c.resume();
+  const ok=()=>{if(c!==ctx||c.state!=='running')return;playing=true;ramp(.5,fresh?1.5:1);ui();gest.forEach(t=>removeEventListener(t,first,true))};
+  if(r&&r.then)r.then(ok).catch(()=>{});else ok()}catch(e){}}
+ function stop(){if(!ctx)return;playing=false;ui();ramp(0,.18);clearInterval(timer);timer=null;
+  const c=ctx;if(killT)clearTimeout(killT);
+  killT=setTimeout(()=>{killT=null;if(!playing&&ctx===c){ctx=null;master=null;chordFn=null;c.close().catch(()=>{})}},1800)}
  function ui(){btn.classList.toggle('on',playing);btn.setAttribute('aria-pressed',playing);lab.textContent=playing?'Sound':'Muted'}
  btn.onclick=()=>{if(playing){want=false;try{localStorage.setItem('hk4-snd','0')}catch(e){}stop()}else{want=true;try{localStorage.setItem('hk4-snd','1')}catch(e){}start()}};
  const gest=['pointerdown','pointerup','mousedown','mouseup','click','keydown','touchstart','touchend','wheel','pointermove'];
  const first=e=>{if(e.target&&e.target.closest&&e.target.closest('#snd'))return;if(want&&!playing)start()};
  gest.forEach(t=>addEventListener(t,first,true));
  if(want)start();
- document.addEventListener('visibilitychange',()=>{if(!ctx)return;if(document.hidden)ctx.suspend();else if(playing)ctx.resume()});
+ document.addEventListener('visibilitychange',()=>{if(!ctx||ctx.state==='closed')return;if(document.hidden)ctx.suspend().catch(()=>{});else if(playing)ctx.resume().catch(()=>{})});
 })();
 
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pgs]');if(!b)return;const st=b.closest('.cs-b').querySelector('.pgstrip');st.scrollBy({left:+b.dataset.pgs*Math.min(340,st.clientWidth*.8),behavior:'smooth'})});
+document.addEventListener('keydown',e=>{const st=document.querySelector('#case .pgstrip');if(!st||!(e.key==='ArrowRight'||e.key==='ArrowLeft'))return;const r=st.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;st.scrollBy({left:(e.key==='ArrowRight'?1:-1)*Math.min(340,st.clientWidth*.8),behavior:'smooth'})});
+
+(function(){
+ const PDF='Human-AI-Collaboration-in-Design-Workflows.pdf',ARR={l:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',r:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',x:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',u:'<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg>'};
+ const NAMES=['Title and abstract','Introduction','Related work','Related work, methodology','Participants and data','Questions to data, Fig. 1, findings','Findings','Framework, Fig. 2, discussion','Discussion, conclusion','References'];
+ let lb,cur=0,list=[];
+ function build(){if(lb)return;lb=document.createElement('div');lb.id='lb';lb.hidden=true;lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Research paper viewer');
+  lb.innerHTML='<div class="lb-top"><span class="lb-t" id="lbt"></span><div class="lb-act"><button type="button" class="lb-cta" id="lbm"><span class="lb-m1">View the entire paper</span></button><a class="lb-pdf" href="'+PDF+'" target="_blank" rel="noopener">PDF '+ARR.u+'</a><button type="button" class="lb-x" aria-label="Close viewer">'+ARR.x+'</button></div></div><div class="lb-sc" id="lbs"><img id="lbi" alt=""><div class="lb-all" id="lba"></div></div><div class="lb-bot"><button type="button" class="lb-n" data-d="-1" aria-label="Previous page">'+ARR.l+'</button><span id="lbc"></span><button type="button" class="lb-n" data-d="1" aria-label="Next page">'+ARR.r+'</button></div>';
+  document.body.appendChild(lb);
+  lb.addEventListener('click',e=>{if(e.target.closest('.lb-x')||e.target===lb)close();const n=e.target.closest('.lb-n');if(n)go(cur+ +n.dataset.d);if(e.target.id==='lbi')lb.classList.toggle('z');if(e.target.closest('#lbm'))mode(!lb.classList.contains('all'))});
+  let tx=0,ty=0;const sc=lb.querySelector('#lbs');
+  sc.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;e.stopPropagation()},{passive:true});
+  sc.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>70&&Math.abs(dy)<45)go(cur+(dx<0?1:-1));e.stopPropagation()},{passive:true});
+  ['wheel','touchmove'].forEach(t=>lb.addEventListener(t,e=>e.stopPropagation(),{passive:true}));
+ }
+ function go(k){if(k<0||k>=list.length)return;cur=k;const n=String(k+1).padStart(2,'0');const im=lb.querySelector('#lbi');im.src='img/hai-L'+n+'.jpg';im.alt='Paper, page '+(k+1)+': '+list[k];lb.querySelector('#lbt').textContent='Human–AI Collaboration in Design Workflows';lb.querySelector('#lbc').textContent='Page '+(k+1)+' of '+list.length+' · '+list[k];lb.querySelector('[data-d="-1"]').disabled=k===0;lb.querySelector('[data-d="1"]').disabled=k===list.length-1;lb.querySelector('#lbs').scrollTop=0}
+ function mode(all){const a=lb.querySelector('#lba');if(all&&!a.children.length){a.innerHTML=list.map((c,k)=>'<img src="img/hai-L'+String(k+1).padStart(2,'0')+'.jpg" alt="Paper, page '+(k+1)+': '+c+'" loading="lazy">').join('')}lb.classList.toggle('all',all);lb.querySelector('.lb-m1').textContent=all?'View page by page':'View the entire paper';lb.querySelector('#lbs').scrollTop=0;lb.querySelector('#lbc').textContent=all?'All '+list.length+' pages':'Page '+(cur+1)+' of '+list.length+' · '+list[cur]}
+ function open(k,names,all){build();list=names;lb.classList.remove('z');lb.hidden=false;go(k);mode(!!all);if(matchMedia('(hover:hover)').matches)lb.querySelector('.lb-x').focus({preventScroll:true})}
+ function close(){if(!lb||lb.hidden)return;lb.hidden=true}
+ document.addEventListener('click',e=>{const c=e.target.closest('a.big[href$="Human-AI-Collaboration-in-Design-Workflows.pdf"]');if(c){e.preventDefault();open(0,NAMES,true);return}const a=e.target.closest('.pgstrip a');if(!a)return;e.preventDefault();const as=[...a.parentNode.children];open(as.indexOf(a),as.map(x=>x.querySelector('span').textContent.split(' · ').slice(1).join(' · ')))});
+ window.addEventListener('keydown',e=>{if(!lb||lb.hidden)return;if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();close()}else if(e.key==='ArrowRight'){e.stopImmediatePropagation();go(cur+1)}else if(e.key==='ArrowLeft'){e.stopImmediatePropagation();go(cur-1)}},true);
+})();
 </script>
