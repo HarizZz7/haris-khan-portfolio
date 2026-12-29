@@ -840,7 +840,7 @@ const BEY=[
 const STEPS=['Understanding','Analysis','Structure','Interaction','Simplification','Outcome'];
 
 /* ---------- scenes ---------- */
-const GROUPS=[{k:'Home',s:0},{k:'Process',s:2},{k:'Work',s:8},{k:'Beyond',s:12},{k:'Play',s:18},{k:'Contact',s:19}];
+const GROUPS=(()=>{const w=8,b=w+PROJ.length,pl=b+BEY.filter(x=>!x.nopage).length;return[{k:'Home',s:0},{k:'Process',s:2},{k:'Work',s:w},{k:'Beyond',s:b},{k:'Play',s:pl},{k:'Contact',s:pl+1}]})();
 const PS=[['I begin with people.','Understanding behavior, context, and intent through research.',['Research','Interviews','Observation']],
  ['I define the problem clearly.','Breaking down insights into patterns, pain points, and opportunities.',['Patterns','Pain points','Opportunities']],
  ['I organize complexity.','Building information architecture, flows, and systems.',['Architecture','Flows','Systems']],
@@ -912,7 +912,12 @@ function frame(){applyZoom();requestAnimationFrame(frame);const now=performance.
 const nav=$('#nav');
 const SUB=g=>g.k==='Process'?STEPS.map((x,j)=>[g.s+j,x]):g.k==='Work'?PROJ.map((p,j)=>[g.s+j,p.t]):g.k==='Beyond'?BEY.filter(b=>!b.nopage).map((b,j)=>[g.s+j,b.t]):[];
 nav.innerHTML='<ul>'+GROUPS.map((g,i)=>{const sub=SUB(g).map(([n,t])=>`<button data-s="${n}">${t}</button>`).join('');return`<li data-g="${i}"><button data-s="${g.s}">${g.k}</button>${sub?`<div class="sub">${sub}</div>`:''}</li>`}).join('')+'</ul>';
-nav.onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.s)};
+const navGo=b=>{if(!b)return;navT=wl=performance.now();go(+b.dataset.s)};
+let nd=null;
+nav.addEventListener('pointerdown',e=>{const b=e.target.closest('button');nd=b?{b,x:e.clientX,y:e.clientY}:null;if(b&&e.pointerType==='mouse'&&e.button===0)navGo(b)});
+nav.addEventListener('pointerup',e=>{if(!nd||e.pointerType==='mouse')return;if(Math.abs(e.clientX-nd.x)<14&&Math.abs(e.clientY-nd.y)<14)navGo(nd.b);nd=null});
+nav.addEventListener('pointercancel',()=>{nd=null});
+nav.onclick=e=>{if(e.detail===0){const b=e.target.closest('button');if(b)navGo(b)}};
 const cap=$('#cap'),panel=$('#panel');cap.onclick=e=>{const b=e.target.closest('button[data-c]');if(b)openCase(b.dataset.c)};
 function setTR(s){$('#tr').innerHTML=s.proj?`<b>${s.k}</b>`:'<b>Bengaluru, India</b><span><span id="clk">--:--</span> IST</span>';if(!s.proj)clock()}
 const acc=(t,n)=>{const w=t.split(' ');if(w.length<2)return t;n=Math.min(n||1,w.length-1);const tail=w.splice(-n).join(' ').replace(/([.,!?]+)$/,'</em>$1');return w.join(' ')+' <em class="sx">'+tail};
@@ -948,14 +953,14 @@ function show(i,burst=true){root.classList.toggle('pure',i<=1);zoomP=0;zoomS=0;$
  assign(burst&&!small());setCap();setPanel()}
 const go=i=>{if(i<0||i>=SC.length||i===cur)return;show(i)};
 
-document.addEventListener('click',async e=>{const a=e.target.closest('a[href$="Haris-Khan-Resume.pdf"],a.lb-pdf');if(!a)return;e.preventDefault();const fn=a.getAttribute('href').split('#')[0];let ok=false;try{const d=await claude.use('downloads');if(d){const r=await fetch(fn);const b=await r.blob();await d.save({filename:fn,data:b});ok=true}}catch(err){if(err&&err.code==='declined')ok=true}if(!ok)window.open(fn,'_blank')});
+document.addEventListener('click',async e=>{const a=e.target.closest('a[href$="Haris-Khan-Resume.pdf"],a.lb-pdf');if(!a||a.dataset.dl)return;e.preventDefault();const fn=a.getAttribute('href').split('#')[0];let ok=false;try{const d=await claude.use('downloads');if(d){const r=await fetch(fn);const b=await r.blob();await d.save({filename:fn,data:b});ok=true}}catch(err){if(err&&err.code==='declined')ok=true}if(!ok){const d=document.createElement('a');d.href=fn;d.download=fn;d.dataset.dl=1;d.rel='noopener';document.body.appendChild(d);d.click();d.remove()}});
 addEventListener('keydown',e=>{if(!$('#ov').hidden){if(e.key==='Escape')$('#ov').hidden=true;return}
  if(e.key==='Escape'){if(!$('#case').hidden)closePg($('#case'));else if(!$('#who').hidden)closePg($('#who'));return}
  if(overlayOpen())return;
  if(['ArrowDown','ArrowRight','PageDown'].includes(e.key)){e.preventDefault();go(cur+1)}if(['ArrowUp','ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}});
-let zoomP=0,zoomS=0;let wl=0;addEventListener('wheel',e=>{if(overlayOpen()||!$('#ov').hidden||e.target.closest('#panel')&&small())return;
+let zoomP=0,zoomS=0;let wl=0,lw=0,navT=0;addEventListener('wheel',e=>{if(overlayOpen()||!$('#ov').hidden||e.target.closest('#panel')&&small())return;
  if(cur===0&&Math.abs(e.deltaY)>=1){zoomP=Math.max(0,Math.min(1,zoomP+e.deltaY/650));if(zoomP>=.98){zoomP=1;if(performance.now()-wl>900){wl=performance.now();go(1)}}return}
-const n=performance.now();if(n-wl<700||Math.abs(e.deltaY)<8)return;wl=n;go(cur+(e.deltaY>0?1:-1))},{passive:true});
+const n=performance.now(),st=n-lw<150;lw=n;if(st&&n-navT<2500)return;if(n-wl<700||Math.abs(e.deltaY)<8)return;wl=n;go(cur+(e.deltaY>0?1:-1))},{passive:true});
 let ty=null;addEventListener('touchstart',e=>{ty=e.touches[0].clientY},{passive:true});
 addEventListener('touchend',e=>{if(ty===null||overlayOpen()||e.target.closest('#panel')||e.target.closest('#nav')||e.target.closest('#ov'))return;const d=ty-e.changedTouches[0].clientY;if(Math.abs(d)>45&&performance.now()-wl>520){wl=performance.now();go(cur+(d>0?1:-1))}ty=null},{passive:true});
 $('#mode').onclick=()=>{root.dataset.mode=root.dataset.mode==='light'?'dark':'light';try{localStorage.setItem('hk4-mode',root.dataset.mode)}catch(e){}hlSet()};
